@@ -1,0 +1,306 @@
+[01] 자개 날개
+image 1: shaft_guide_01_pearl_wing.png
+image 2: hf_20261228_073313...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a deep piano-black lacquer finish.
+
+Take the surface finish from image 2: the same pure black lacquer under a thick clear gloss coat. Add an extremely fine, sparse dust of mother-of-pearl flakes suspended in the black, with tiny glints of pale green, pink and blue taken from the pearl wings in image 2. The dust is subtle and even, and the shaft reads as black at first glance. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no wings, no feathers, no large flakes, no pattern, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[03] 네이비
+image 1: shaft_guide_03_navy.png
+image 2: hf_20261228_073015...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a deep navy blue lacquer finish.
+
+Take the surface finish from image 2: the same dark navy blue, the same soft smoky clouds of brighter royal blue fading into near-black navy, the same very fine metallic sparkle under a thick clear gloss coat. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no lines, no pattern, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[04] 자개 깃털 (블랙 바탕)
+image 1: shaft_guide_04_black_pearl.png
+image 2: hf_20261228_072506...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a deep black clear-resin finish with a faint pearl shimmer.
+
+Take only the black background of image 2: deep glossy black under thick clear resin, with very faint, soft, out-of-focus hints of pearl colour in pale green, pink and blue drifting lengthwise, and an extremely fine sparse pearl dust. The shaft reads as black at first glance. Do not include any feather from image 2. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no feathers, no wings, no leaves, no flakes, no pattern, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[05] 우주 (좌우 그라데이션)
+image 1: shaft_guide_05_space.png
+image 2: hf_20261228_072324...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a deep space finish with fine stars under clear gloss.
+
+Take the colours and finish from image 2: the same deep midnight navy, the same fine sharp stars of different sizes and brightness, under a thick clear gloss coat. The colour is a smooth gradient along the length of the shaft exactly as in image 1: near-black space at the left end, slowly turning into midnight navy, then into a richer deep blue at the right end. Stars are scattered naturally and sparsely over the whole shaft and never repeat. Do not include the Milky Way from image 2. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no Milky Way, no galaxy, no clouds, no nebula, no planets, no lens flares, no lines, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[06] 성운 (좌우 그라데이션)
+image 1: shaft_guide_06_nebula.png
+image 2: hf_20261228_072228...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a deep space finish with a soft nebula colour gradient under clear gloss.
+
+Take the colours and finish from image 2: the same emerald teal, steel blue and burnt copper, the same scattered sharp stars, under a thick clear gloss coat. The colour is a smooth gradient along the length of the shaft exactly as in image 1: dark emerald teal at the left, then deep steel blue in the middle, then dark burnt copper at the right end. The colour is only a very soft, dim gas haze over black space, with no defined cloud shapes. Every transition is perfectly smooth. Stars never repeat. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no ridges, no marble, no veins, no planets, no lens flares, no lines, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[07] 투명 레진 블랙 (07·19·20 공용)
+image 1: shaft_guide_07_clear_resin_black.png
+image 2: hf_20261228_150643...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a thick crystal-clear resin coat over a satin charcoal-black core.
+
+Take the surface finish from image 2: the same soft satin charcoal-black core seen through a thick layer of perfectly clear glossy resin. The resin gives a visible glassy depth, with thin bright refraction lines right at the top and bottom edges of the shaft. Plain, clean and uniform along the whole length. Do not include any silver ornament. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no ornaments, no scrolls, no leaves, no feathers, no bubbles, no pattern, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[08] 흑단
+image 1: shaft_guide_08_ebony.png
+image 2: hf_20261228_071702...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a polished ebony wood veneer finish.
+
+Take the material from image 2: the same near-black ebony with very subtle dark reddish-brown streaks, fine natural pores and a polished gloss coat. The wood grain runs lengthwise along the shaft in long, straight, natural streaks. Very dark overall. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no knots, no stripes with hard edges, no repeating pattern, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[09] 적갈색 원목
+image 1: shaft_guide_09_red_wood.png
+image 2: hf_20261228_071639...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a polished reddish-brown hardwood veneer finish.
+
+Take the material from image 2: the same rich reddish-brown hardwood, the same warm orange-red glow in the lighter areas, the same darker brown grain and fine short pores under a deep gloss coat. The wood grain runs lengthwise along the shaft in long, gently flowing natural lines. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no knots, no hard-edged stripes, no repeating pattern, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[10] 모란
+image 1: shaft_guide_10_peony.png
+image 2: hf_20261227_192132...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a matte black finish with tone-on-tone gloss peony artwork.
+
+Take the surface finish from image 2: the same soft matte black base, and the same peony petals drawn in raised gloss black on matte black, visible only by the way they catch the light. Peony petals and leaves run lengthwise along the shaft, larger near the left and right ends and fading to almost nothing in the middle. Black on black only, with very low contrast. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. The surface is fully matte, so there is no sharp highlight line. Only one broad, soft, low-contrast glow runs along the upper part of the shaft, exactly as in image 1. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no colours, no white lines, no grey fills, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[11] 무광 블랙
+image 1: shaft_guide_11_matte_black.png
+image 2: hf_20261227_170803...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a uniform matte black finish.
+
+Take the surface finish from image 2: the same smooth, fine-textured matte black, completely plain and uniform along the whole length. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. The surface is fully matte, so there is no sharp highlight line. Only one broad, soft, low-contrast glow runs along the upper part of the shaft, exactly as in image 1. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no pattern, no gloss, no sparkle, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[12] 노을
+image 1: shaft_guide_12_sunset.png
+image 2: hf_20261227_184820...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a smooth pearl gradient lacquer finish.
+
+Take the colours and finish from image 2: the same dusk gradient, with the same very fine pearl sparkle under a thick clear gloss coat. The gradient runs along the length of the shaft exactly as in image 1: deep navy at the left end, then violet, then dusty rose, then soft orange, then pale silver-white at the right end. Every transition is perfectly smooth, with no bands or edges. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no lines, no pattern, no clouds, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[13] 자개 조각 (우→좌 그라데이션)
+image 1: shaft_guide_13_shell_chips.png
+image 2: hf_20261227_184442...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a clear glossy resin finish over black, filled with real mother-of-pearl chips.
+
+Take the material from image 2: the same broken mother-of-pearl chips with creamy white, pink, green and blue iridescence, the same tiny silver and champagne glitter, sealed under thick clear gloss resin over black. Follow image 1 for placement: the chips spread from right to left as a gradient of density. At the right end the chips are large and packed closely together. Towards the middle they become smaller and more scattered. At the left end only a few tiny flakes and a little glitter remain on clean deep black. The change is gradual, as if the shell pieces were drifting away to the left. Chips are thin, flat, irregular and varied in size. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no lines, no gravel, no stones, no regular rows, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[14] 화이트 자개
+image 1: shaft_guide_14_white_pearl.png
+image 2: hf_20261227_184337...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a white mother-of-pearl finish.
+
+Take the material from image 2: the same luminous white mother-of-pearl with soft, blurry, silky waves of pale pink, mint green and sky blue under a thick clear gloss resin. The pearl flows lengthwise along the shaft as one single continuous piece of shell. Every area is different: the width, direction, brightness and colour of the waves change naturally from one end to the other, with some calm, almost plain white areas. Nothing is repeated, copied, tiled or mirrored anywhere. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no repeating pattern, no regular spacing, no seams, no patches, no marble veins, no hard edges, no lines, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[15] 흑전복 자개
+image 1: shaft_guide_15_black_abalone.png
+image 2: hf_20261227_184350...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a black abalone shell finish.
+
+Take the material from image 2: the same dark abalone shell, black with glowing emerald green, electric blue and violet iridescence, soft natural ripples and thin dark growth lines, sealed under thick clear gloss resin. It is one single continuous piece of shell flowing lengthwise along the shaft. The glowing areas are irregular in size, shape and spacing: some large and bright, some small and faint, with long calm dark areas between them. Nothing is repeated, copied, tiled or mirrored anywhere. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no repeating pattern, no regular spacing, no zebra stripes, no tiles, no patches, no seams, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[16] 오로라 (좌우 그라데이션)
+image 1: shaft_guide_16_aurora.png
+image 2: hf_20261227_182648...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a dark colour-shift lacquer finish.
+
+Match the colours of the head in image 2 exactly: very dark, muted and low in saturation, almost black, with only a soft metallic glow of colour. The colour is a smooth gradient along the length of the shaft exactly as in image 1: dark plum violet at the left end, then dark indigo, then dark petrol teal, then dark emerald green at the right end. Fine metallic sparkle sits under a thick clear gloss coat. Do not make it brighter or more saturated than image 1. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no neon, no vivid colours, no bright purple, no bright green, no bands with hard edges, no pattern, no lines, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[17] 그린 자개 모자이크
+image 1: shaft_guide_17_green_mosaic.png
+image 2: hf_20261227_182724...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a green mother-of-pearl mosaic finish.
+
+Take the material from image 2: the same large hand-cut pieces of green mother-of-pearl with silvery pink and blue iridescence, fitted tightly together with hair-thin gold seams, sealed under thick clear gloss resin. Every piece is unique: each has its own shape, size, brightness and shell grain direction, some dark emerald, some mid green, some pale and silvery. Large and small pieces sit next to each other at random and wrap naturally around the round shaft. No two pieces look alike and nothing is repeated, copied or mirrored anywhere. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no repeating pattern, no regular grid, no rows, no thick outlines, no scales, no stained glass look, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+
+[18] 선버스트 (좌우 그라데이션)
+image 1: shaft_guide_18_sunburst.png
+image 2: hf_20261227_182734...
+
+Use image 1 as the exact layout. Keep the shaft in the same position, the same thickness, perfectly horizontal and perfectly straight, running off both the left and right edges of the frame. Do not taper it, tilt it, bend it or add perspective.
+
+Turn image 1 into a photorealistic studio product photograph of a golf club shaft section. The shaft is a smooth cylindrical carbon tube with a flamed maple veneer with a sunburst lacquer finish.
+
+Take the material and colours from image 2: the same flamed maple with rippling cross-grain figure and the same sunburst colours, under a deep gloss coat. The colour is a smooth gradient along the length of the shaft exactly as in image 1: solid black at the left end, then deep cherry red, then glowing honey amber at the right end. The flamed maple figure is hidden in the black, starts to show in the red and is clearly visible in the amber. The wood grain runs lengthwise and the flame figure runs across it. The shaft must look like it was made in the same batch as the head in image 2. Take only the colour and finish from image 2. Do not include the head, the gold metal or the black band.
+
+Lighting: soft studio light from above. One thin, clean, continuous white highlight runs along the upper part of the shaft, exactly where it is in image 1. A very faint reflection runs near the lower edge. The middle of the shaft stays free of strong reflections, because graphics will be added there later. The top and bottom edges darken naturally to show the round form.
+
+Background: plain flat neutral grey, the same as image 1. No floor, no shadow on the background.
+
+No text, no logo, no letters, no knots, no hard edges, no repeating pattern, no woven carbon texture, no rings, no grip, no joints, no scratches. Sharp focus across the whole shaft, high resolution.
+
+============================================================
+

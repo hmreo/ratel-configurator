@@ -1,0 +1,4 @@
+.DS_Store
+.playwright-mcp/
+# 폴더 전체를 묶은 백업이라 올리지 않는다
+source/ratel-configurator.zip

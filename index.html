@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>라텔스포츠 파크골프클럽 중급형 디자인 시안</title>
+<style>
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 45 920;
+}
+
+/* ── 색과 공통 값 (DESIGN.md의 색 표) ── */
+:root {
+  --ink: #231F20;      /* 먹: 글자, 선택된 것, 주 버튼 */
+  --white: #FFFFFF;
+  --pale: #F4F5F4;     /* 옅은 회색: 아래 칸 */
+  --line: #D9DCDA;     /* 구분선 */
+  --muted: #626764;    /* 흐린 글자 */
+  --green: #1E6B45;    /* 최종 시안 3종에만 쓴다 */
+  --tile: #2B2829;     /* 선 그림의 짙은 바탕 */
+
+  --panel-w: 460px;
+  --final-w: 640px;
+  --row-h: 62px;       /* 선택 칸 한 줄 높이 */
+  --tile-h: 148px;     /* 세로선 그림 높이 */
+  --head-h: 55px;      /* 헤드 목록 사진 높이 */
+  --fade: 180ms;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  min-width: 1280px;
+  min-height: 640px;
+  display: grid;
+  grid-template-rows: 86px minmax(0, 1fr) 158px;
+  color: var(--ink);
+  background: var(--white);
+  font: 400 15px/1.4 "Pretendard", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased; /* 맥에서 글자가 시안보다 굵어지지 않게 */
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2 { font: inherit; }
+.icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sr { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── 머리글 ── */
+.header { display: flex; align-items: center; padding: 0 28px; border-bottom: 1px solid var(--line); }
+.header .ratel { height: 68px; }
+.header h1 { margin-left: 18px; font-size: 23px; font-weight: 700; letter-spacing: -.02em; }
+.header .note { margin-left: 18px; font-size: 15px; color: var(--muted); }
+.header .parent { height: 36px; margin-left: auto; }
+
+.work { display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-w); min-height: 0; }
+
+/* ── 무대 ──
+   클럽 크기는 --u 하나로 정한다. --u = 원본 이미지 1px이 화면에서 차지하는 길이.
+   창 너비와 남는 높이 중 더 빠듯한 쪽에 맞춰 줄고, 샤프트는 항상 좌우 끝까지 채운다. */
+.stage { position: relative; overflow: hidden; container-type: size; background: #BBB; }
+.scene {
+  --shaft-h: calc(100cqw * 230 / 3024);
+  --shaft-bottom: calc(100cqw * 34 / 1460);
+  --gap: calc(100cqw * 22 / 1460);
+  --head-top: max(66px, 100cqw * 86 / 1460);
+  --room: calc(100cqh - var(--shaft-h) - var(--shaft-bottom) - var(--gap) - var(--head-top));
+  --u: min(100cqw * .68 / 1460, var(--room) / 857);
+  --spare: calc((var(--room) - 857 * var(--u)) / 2);
+  position: absolute; inset: 0;
+}
+.club {
+  position: absolute;
+  left: calc(50cqw - 853 * var(--u));
+  top: calc(var(--head-top) + var(--spare) - 41 * var(--u));
+}
+.slot, .slot img { position: absolute; }
+.slot img { display: block; left: 0; top: 0; width: 100%; height: 100%; }
+.slot.top    { left: 0; top: 0; width: calc(1062 * var(--u)); height: calc(928 * var(--u)); }
+.slot.side   { left: calc(1155.5 * var(--u)); top: 0; width: calc(602 * var(--u)); height: calc(928 * var(--u)); }
+/* 그림자 이미지는 사방으로 200px씩 크다 */
+.slot.shadow.top  { left: calc(-200 * var(--u)); top: calc(-200 * var(--u)); width: calc(1462 * var(--u)); height: calc(1328 * var(--u)); }
+.slot.shadow.side { left: calc(955.5 * var(--u)); top: calc(-200 * var(--u)); width: calc(1002 * var(--u)); height: calc(1328 * var(--u)); }
+
+.slot.background { inset: 0; }
+.slot.background img { object-fit: cover; object-position: top; }
+.shaft {
+  position: absolute; left: 0; right: 0;
+  bottom: calc(var(--shaft-bottom) + var(--spare));
+  height: var(--shaft-h);
+  box-shadow: 0 3px 4px rgba(0,0,0,.35), 0 12px 16px rgba(0,0,0,.28), 0 26px 34px rgba(0,0,0,.2);
+}
+.shaft .slot { inset: 0; }
+
+/* 배경·동판 전환 */
+.switch { position: absolute; top: 24px; display: flex; padding: 4px; background: var(--white); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.switch.left { left: 24px; }
+.switch.right { right: 24px; }
+.switch label { position: relative; display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px 2px; border-radius: 5px; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.switch label:has(:checked) { background: var(--ink); color: var(--white); font-weight: 600; }
+.dot { width: 14px; height: 14px; margin-top: 2px; border-radius: 50%; }
+.dot.gold { background: linear-gradient(135deg, #EFCB86, #A87A2C); }
+.dot.silver { background: linear-gradient(135deg, #E9EAEB, #8E9496); }
+
+/* 라디오 버튼은 숨기되 키보드로는 고를 수 있게 둔다 */
+input[type="radio"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+
+/* ── 선택 칸 ── */
+.panel { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--line); background: var(--white); }
+.sections { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.section { border-bottom: 1px solid var(--line); }
+.row { display: flex; align-items: center; width: 100%; height: calc(var(--row-h) - 1px); padding: 0 24px; text-align: left; }
+.row .label { flex: 0 0 90px; font-size: 15px; color: var(--muted); }
+.row .value { flex: 1; font-size: 17px; font-weight: 600; }
+.row .value.off { font-weight: 400; color: var(--muted); }
+.row .finish { font-size: 14px; color: var(--muted); }
+.row .icon { margin-left: 14px; color: var(--muted); }
+.row[aria-expanded="true"] { height: calc(var(--row-h) + 1px); }
+.row[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.body { padding: 1px 24px 20px; }
+.body[hidden] { display: none; }
+
+.finishes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
+.finishes label { position: relative; display: block; height: 63px; padding: 9px 10px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line); font-size: 13.5px; line-height: 18px; text-align: center; color: var(--muted); cursor: pointer; }
+.finishes img { display: block; width: 100%; height: 20px; margin-bottom: 6px; border-radius: 3px; object-fit: cover; }
+.finishes label:has(:checked) { box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); font-weight: 600; }
+
+.tiles { display: grid; gap: 8px; }
+.tile { position: relative; display: block; cursor: pointer; }
+.tile .pic { position: relative; display: block; overflow: hidden; border-radius: 5px; background: var(--tile); color: var(--white); }
+.tile .pic img { position: absolute; max-width: none; }
+.tile .no { position: absolute; z-index: 1; left: 6px; top: 4px; font-size: 13px; font-weight: 600; line-height: 17px; letter-spacing: .02em; }
+.tile .no b { margin-left: 5px; font-weight: 400; letter-spacing: 0; }
+.tile:has(:checked) .pic { box-shadow: 0 0 0 2px var(--white), 0 0 0 5px var(--ink); }
+
+.tiles.vertical { grid-template-columns: repeat(6, 1fr); }
+.tiles.vertical .pic { height: var(--tile-h); }
+/* 원본(1062×928)을 칸 높이에 맞춰 줄이고 가운데 선만 보이게 한다 */
+.tiles.vertical img { left: 50%; top: calc(var(--tile-h) * -.071); height: calc(var(--tile-h) * 1.191); transform: translateX(-50%); }
+.tiles.vertical .short .no { top: auto; bottom: 6px; }
+
+.tiles.horizontal, .tiles.shaftLine { grid-template-columns: repeat(2, 1fr); }
+.tiles.horizontal .pic { height: calc(var(--tile-h) * .3); min-height: 37px; }
+.tiles.horizontal img { left: 50%; bottom: 4px; width: 232px; height: 14px; object-fit: cover; object-position: 50% 4.7%; transform: translateX(-50%); }
+.tiles.shaftLine .pic { height: calc(var(--tile-h) * .37); min-height: 46px; }
+/* 샤프트 선은 가운데 글씨 왼쪽의 문양만 크게 보여준다 */
+.tiles.shaftLine img { left: -66px; bottom: -7px; width: 641px; clip-path: inset(0 59.2% 0 0); }
+
+.tiles.logo { grid-template-columns: repeat(4, 1fr); }
+.tiles.logo .pic { height: 86px; background: var(--pale); }
+.tiles.logo img { left: 2px; top: 2px; width: calc(100% - 4px); }
+
+/* 헤드 20종: 번호와 하트, 사진, 이름 */
+.tiles.head { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.tiles.head .pic { height: calc(var(--head-h) + 21px); background: var(--pale); color: var(--ink); }
+.tiles.head .pic img { left: 50%; bottom: -1px; height: var(--head-h); transform: translateX(-50%); }
+.tiles.head .caption { margin-top: 3px; line-height: 18px; white-space: nowrap; }
+.head-cell { position: relative; }
+.head-cell[hidden] { display: none; }
+.like { position: absolute; z-index: 2; right: 0; top: 0; display: grid; place-items: center; width: 28px; height: 26px; color: var(--muted); }
+.like .icon { width: 16px; height: 16px; }
+.like[aria-pressed="true"] { color: var(--ink); }
+.like[aria-pressed="true"] .icon { fill: currentColor; }
+.section { position: relative; }
+.only-likes { position: absolute; right: 60px; top: calc((var(--row-h) - 30px) / 2); height: 30px; padding: 0 10px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; color: var(--muted); }
+.only-likes[aria-pressed="true"] { background: var(--ink); box-shadow: none; color: var(--white); }
+.only-likes:disabled { opacity: .5; cursor: default; }
+.only-likes[hidden] { display: none; }
+
+/* 헤드에 어울리는 선에 붙는 "추천" 표시 */
+.tile .tip { display: none; position: absolute; z-index: 1; right: 6px; top: 4px; font-size: 13px; line-height: 17px; }
+.tile.suggested .tip { display: block; }
+.tiles.vertical .tip { top: auto; bottom: 6px; }
+
+.caption { display: block; margin-top: 9px; font-size: 13px; line-height: 17px; color: var(--muted); }
+.tile:has(:checked) .caption { color: var(--ink); font-weight: 600; }
+.reason { margin-bottom: 14px; font-size: 14px; color: var(--muted); }
+fieldset { border: 0; padding: 0; min-width: 0; }
+fieldset:disabled { opacity: .4; }
+fieldset:disabled label { cursor: not-allowed; }
+fieldset:disabled .tile .pic { box-shadow: none; }
+
+.actions { display: grid; grid-template-columns: 161fr 240fr; gap: 10px; padding: 18px 24px; }
+.actions button { display: flex; align-items: center; justify-content: center; gap: 9px; height: 52px; border: 1px solid var(--ink); border-radius: 8px; font-size: 16px; font-weight: 600; }
+.actions .icon { width: 19px; height: 19px; }
+.actions .primary { background: var(--ink); color: var(--white); }
+
+/* ── 아래 칸 ── */
+.tray { display: grid; grid-template-columns: minmax(0, 1fr) var(--final-w); min-width: 0; border-top: 1px solid var(--line); background: var(--pale); }
+.combos, .final { min-width: 0; padding: 12px 28px 0; }
+.final { background: var(--white); border-left: 1px solid var(--line); }
+.tray-title { display: flex; align-items: center; gap: 18px; height: 21px; margin-bottom: 9px; }
+.tray-title button { color: var(--muted); }
+.tray-title button[aria-pressed="true"] { font-weight: 600; color: var(--ink); }
+.tray-title .hint { font-size: 14px; color: var(--muted); }
+.final .tray-title { gap: 8px; max-width: 576px; color: var(--green); }
+.final .tray-title h2 { font-weight: 600; }
+.final .tray-title .icon { width: 17px; height: 17px; margin-top: 2px; }
+.final .tray-title .decide { margin-left: auto; }
+/* 넘치면 옆으로 넘긴다. 안쪽 여백 5px은 선택 테두리가 잘리지 않게 하는 자리다. */
+.combos .list { display: flex; gap: 12px; margin: -5px; padding: 5px; overflow-x: auto; scrollbar-width: thin; }
+.combos .cell { flex: 0 0 min(166px, (100% - 48px) / 5); }
+.final .list { display: grid; grid-template-columns: repeat(3, minmax(0, 184px)); gap: 12px; }
+.cell { min-width: 0; }
+.cell .open { display: block; width: 100%; border-radius: 5px; }
+.thumb { position: relative; display: block; height: 78px; overflow: hidden; border-radius: 5px; background: #BBB; container-type: inline-size; }
+.thumb .club { --u: calc(min(100cqw, 166px) * .000543); left: calc(50cqw - 859 * var(--u)); top: .5px; }
+.thumb .slot.side { left: calc(1119 * var(--u)); }
+.thumb .slot.shadow.side { left: calc(919 * var(--u)); }
+.combos .cell.on .thumb { box-shadow: 0 0 0 2px var(--pale), 0 0 0 4px var(--ink); }
+.final .cell .thumb { outline: 2px solid var(--green); }
+.name { display: flex; align-items: center; margin-top: 4px; font-size: 13.5px; line-height: 18px; }
+.name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cell.on .name { font-weight: 600; }
+.remove { flex: none; display: grid; place-items: center; width: 24px; height: 22px; margin: -2px -5px -2px auto; color: var(--muted); }
+.remove .icon { width: 15px; height: 15px; }
+.empty { display: grid; place-items: center; height: 78px; border: 1px dashed #A9AFAB; border-radius: 5px; font-size: 14px; color: var(--muted); }
+.none { padding-top: 26px; color: var(--muted); }
+
+/* 최종으로 정하기: 초록은 여기에만 쓴다 */
+.decide { height: 27px; padding: 0 11px; border: 1px solid var(--green); border-radius: 5px; font-size: 14px; font-weight: 600; color: var(--green); white-space: nowrap; }
+.decide:disabled { border-color: var(--line); font-weight: 400; color: var(--muted); cursor: default; }
+.decide[hidden] { display: none; }
+
+/* ── 비교 화면 ── 무대와 선택 칸 자리에 대신 나온다. */
+.work[hidden], .compare[hidden] { display: none; }
+.compare { display: grid; grid-template-rows: 56px minmax(0, 1fr); min-width: 0; min-height: 0; }
+.compare-bar { display: flex; align-items: center; gap: 18px; padding: 0 28px; border-bottom: 1px solid var(--line); }
+.compare-bar h2 { font-size: 17px; font-weight: 600; }
+.compare-bar p { font-size: 14px; color: var(--muted); }
+.compare-bar button { display: flex; align-items: center; gap: 7px; height: 36px; margin-left: auto; padding: 0 12px; border: 1px solid var(--ink); border-radius: 6px; font-weight: 600; }
+.columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 0; }
+.column { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+.column + .column { border-left: 1px solid var(--line); }
+.column .scene { --head-top: calc(100cqw * 60 / 1460); }
+.column.blank { grid-template-rows: 1fr; place-items: center; padding: 28px; background: var(--pale); color: var(--muted); text-align: center; }
+.info { padding: 14px 28px 18px; }
+.info-title { display: flex; align-items: center; margin-bottom: 6px; font-size: 17px; font-weight: 600; }
+.info dl > div { display: flex; align-items: baseline; padding: 4px 0; }
+.info dt { flex: 0 0 90px; color: var(--muted); }
+.info dd.finish { margin-left: auto; font-size: 14px; color: var(--muted); }
+.info-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.info-actions button { height: 44px; border-radius: 8px; font-size: 15px; font-weight: 600; }
+.info-actions .back { border: 1px solid var(--ink); }
+
+/* ── 키보드 위치 표시 ── */
+:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+.row:focus-visible { outline-offset: -4px; }
+input[type="radio"]:focus-visible { outline: none; }
+.switch label:has(:focus-visible) { outline: 2px solid var(--muted); outline-offset: 5px; }
+.finishes label:has(:focus-visible) { outline: 2px solid var(--muted); outline-offset: 2px; }
+.tile:has(:focus-visible) { z-index: 1; }
+.tile:has(:focus-visible) .pic { outline: 2px solid var(--muted); outline-offset: 6px; }
+
+/* ── 창이 작을 때 ── */
+@media (max-width: 1700px) {
+  .switch { top: 16px; }
+  .switch.left { left: 16px; }
+  .switch.right { right: 16px; }
+  .switch label { height: 32px; }
+}
+@media (max-width: 1560px) {
+  :root { --final-w: 460px; }
+  .final { padding: 12px 24px 0; }
+}
+@media (max-height: 1040px) {
+  :root { --row-h: 52px; --tile-h: 122px; --head-h: 38px; }
+  .tiles.head { gap: 6px 8px; }
+  .compare { grid-template-rows: 48px minmax(0, 1fr); }
+  .info { padding: 9px 24px 12px; }
+  .info-title { margin-bottom: 2px; }
+  .info dl > div { padding: 1px 0; }
+  .info-actions { margin-top: 8px; }
+  .info-actions button { height: 38px; }
+  .finishes { margin-bottom: 12px; }
+  .body { padding-bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { :root { --fade: 0ms; } }
+</style>
+</head>
+<body>
+
+<!-- 아이콘: assets/icons의 Lucide를 그대로 옮겼다. 더블클릭으로 열면 외부 SVG의 색을 바꿀 수 없어서 안에 넣었다. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-columns" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-bookmark-check" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/><path d="m9 10 2 2 4-4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol>
+</svg>
+
+<header class="header">
+  <img class="ratel" src="assets/brand/ratel.svg" alt="라텔">
+  <h1>라텔스포츠 파크골프클럽 중급형 디자인 시안</h1>
+  <span class="note">사내용</span>
+  <img class="parent" src="assets/brand/ecotechglobal.svg" alt="에코텍글로벌">
+</header>
+
+<main class="work">
+  <section class="stage" aria-label="조합 미리보기">
+    <!-- 겹치는 순서 = 아래 적힌 순서. 뒤에 있을수록 위에 올라온다. -->
+    <div class="scene" id="scene" role="img">
+      <div class="slot background" data-slot="background"></div>
+      <div class="club">
+        <div class="slot shadow top" data-slot="shadowTop"></div>
+        <div class="slot shadow side" data-slot="shadowSide"></div>
+        <div class="slot top" data-slot="headTop"></div>
+        <div class="slot top" data-slot="brassTop"></div>
+        <div class="slot top" data-slot="vertical"></div>
+        <div class="slot top" data-slot="horizontal"></div>
+        <div class="slot top" data-slot="logoTop"></div>
+        <div class="slot side" data-slot="headSide"></div>
+        <div class="slot side" data-slot="brassSide"></div>
+        <div class="slot side" data-slot="logoSide"></div>
+      </div>
+      <div class="shaft">
+        <div class="slot" data-slot="shaft"></div>
+        <div class="slot" data-slot="shade"></div>
+        <div class="slot" data-slot="shaftLine"></div>
+      </div>
+    </div>
+    <div class="switch left" id="backgroundSwitch" role="radiogroup" aria-label="배경"></div>
+    <div class="switch right" id="brassSwitch" role="radiogroup" aria-label="동판"></div>
+  </section>
+
+  <aside class="panel" aria-label="고르기">
+    <div class="sections" id="sections"></div>
+    <div class="actions">
+      <button type="button" id="compareOpen"><svg class="icon"><use href="#i-columns"/></svg>비교하기</button>
+      <button type="button" class="primary" id="save"><svg class="icon"><use href="#i-bookmark"/></svg>이 조합 저장</button>
+    </div>
+  </aside>
+</main>
+
+<section class="compare" id="compare" aria-label="조합 비교" hidden>
+  <div class="compare-bar">
+    <h2>조합 비교</h2>
+    <p id="compareHint"></p>
+    <button type="button" id="compareClose"><svg class="icon"><use href="#i-x"/></svg>비교 닫기</button>
+  </div>
+  <div class="columns" id="columns"></div>
+</section>
+
+<footer class="tray">
+  <section class="combos" aria-label="조합 목록">
+    <div class="tray-title">
+      <button type="button" data-tab="recommended">추천 조합</button>
+      <button type="button" data-tab="saved"></button>
+      <span class="hint" id="trayHint"></span>
+    </div>
+    <div class="list" id="comboList"></div>
+  </section>
+  <section class="final" aria-label="최종 시안 3종">
+    <div class="tray-title">
+      <svg class="icon"><use href="#i-flag"/></svg><h2>최종 시안 3종</h2>
+      <button type="button" class="decide" id="decideCurrent"></button>
+    </div>
+    <div class="list" id="finalList"></div>
+  </section>
+</footer>
+<div class="sr" role="status" id="status"></div>
+
+<script src="data.js"></script>
+<script>
+const R = window.RATEL;
+const $ = id => document.getElementById(id);
+const byId = (list, id) => list.find(item => item.id === id);
+const named = item => `${item.id} ${item.name}`;
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const COMPARE_MAX = 3;
+const FINAL_MAX = 3;
+
+/* ── 지금 고른 조합 ── 추천 조합 1번(버건디 클래식)에서 시작한다. */
+const state = { ...R.combos[0], logoFinish: R.combos[0].logoFinish || "print_gold", background: "studio" };
+
+/* 조합 하나를 이루는 값. 배경은 보는 방법일 뿐이라 조합에 넣지 않는다. */
+const FIELDS = ["head", "vertical", "verticalFinish", "horizontal", "horizontalFinish", "shaftLine", "shaftFinish", "logo", "logoFinish", "brass"];
+
+/* 세로선 10번에는 로고가 들어 있으므로 헤드 로고를 숨긴다.
+   state.logo는 지우지 않아서, 다른 세로선으로 바꾸면 이전 선택이 그대로 돌아온다. */
+const logoHidden = s => Boolean(byId(R.vertical, s.vertical).hasLogo);
+
+/* 저장할 모양으로 정리한다. 보이지 않는 로고는 빼서, 똑같이 보이는 조합은 같은 조합이 된다. */
+function comboOf(s) {
+  const combo = {};
+  FIELDS.forEach(f => combo[f] = s[f] ?? null);
+  if (logoHidden(s) || !s.logo) combo.logo = combo.logoFinish = null;
+  return combo;
+}
+const keyOf = s => FIELDS.map(f => comboOf(s)[f]).join("|");
+
+/* ── 이 브라우저에 저장 ── 저장이 막혀 있어도 화면은 계속 움직인다. */
+const STORE = "ratel-mid-design";
+const store = { saved: [], nextNo: 1, finals: [], likes: [] };
+let storeWorks = true;
+
+function validCombo(c) {
+  return Boolean(c && byId(R.heads, c.head) && byId(R.vertical, c.vertical) && byId(R.horizontal, c.horizontal) &&
+    byId(R.shaftLines, c.shaftLine) && byId(R.brass, c.brass) && (!c.logo || byId(R.logos, c.logo)) &&
+    R.finishes.vertical.includes(c.verticalFinish) && R.finishes.horizontal.includes(c.horizontalFinish) &&
+    R.finishes.shaft.includes(c.shaftFinish) && (!c.logo || R.finishes.logo.includes(c.logoFinish)));
+}
+function loadStore() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORE)) || {};
+    const list = x => Array.isArray(x) ? x : [];
+    store.saved = list(data.saved).filter(s => s && Number.isInteger(s.no) && validCombo(s.combo));
+    store.finals = list(data.finals).filter(f => f && typeof f.name === "string" && validCombo(f.combo)).slice(0, FINAL_MAX);
+    store.likes = list(data.likes).filter(id => byId(R.heads, id));
+    store.nextNo = Math.max(1, Number.isInteger(data.nextNo) ? data.nextNo : 1, ...store.saved.map(s => s.no + 1));
+  } catch { storeWorks = false; }
+}
+function writeStore() {
+  try { localStorage.setItem(STORE, JSON.stringify(store)); storeWorks = true; }
+  catch { storeWorks = false; }
+}
+const say = text => $("status").textContent = text;
+
+/* ── 조합 → 이미지 경로 ── 무대, 비교 화면, 아래 칸 작은 그림이 모두 같이 쓴다. */
+function layersOf(s) {
+  const head = byId(R.heads, s.head);
+  const bg = byId(R.backgrounds, s.background || "studio");
+  const logo = !logoHidden(s) && s.logo ? byId(R.logos, s.logo) : null;
+  const silver = s.brass === "silver";
+  return {
+    background: bg.image,
+    shadowTop: bg.shadow.replace("{view}", "top"),
+    shadowSide: bg.shadow.replace("{view}", "side"),
+    headTop: `assets/heads/head_${s.head}_top.webp`,
+    brassTop: silver && `assets/heads_silver/head_${s.head}_top.webp`,
+    vertical: `assets/lines_vertical/vertical_${s.vertical}_${s.verticalFinish}.webp`,
+    horizontal: `assets/lines_horizontal/horizontal_${s.horizontal}_${s.horizontalFinish}.webp`,
+    logoTop: logo && `assets/logos/logo_${logo.id}_top_${s.logoFinish}.webp`,
+    headSide: `assets/heads/head_${s.head}_side.webp`,
+    brassSide: silver && `assets/heads_silver/head_${s.head}_side.webp`,
+    logoSide: logo && logo.hasSideImage && `assets/logos/logo_${logo.id}_side_${s.logoFinish}.webp`,
+    shaft: `assets/shafts/shaft_${head.shaft}.webp`,
+    shade: head.shade > 0 && `assets/lines_shaft/shaft_${s.shaftLine}_shade.webp`,
+    shaftLine: `assets/lines_shaft/shaft_${s.shaftLine}_${s.shaftFinish}.webp`,
+  };
+}
+
+/* ── 조합 → 글 ── 선택 칸과 비교 화면이 같이 쓴다. */
+function specOf(s) {
+  const line = (label, list, id, finish) => ({ label, text: named(byId(list, id)), finish: R.finishNames[finish] });
+  return {
+    head: { label: "헤드", text: named(byId(R.heads, s.head)) },
+    vertical: line("세로선", R.vertical, s.vertical, s.verticalFinish),
+    horizontal: line("가로선", R.horizontal, s.horizontal, s.horizontalFinish),
+    shaftLine: line("샤프트 선", R.shaftLines, s.shaftLine, s.shaftFinish),
+    logo: logoHidden(s) ? { label: "로고", text: `세로선 ${s.vertical}에 로고가 있어 숨김`, off: true }
+      : !s.logo ? { label: "로고", text: "없음" }
+      : line("로고", R.logos, s.logo, s.logoFinish),
+    brass: { label: "동판", text: byId(R.brass, s.brass).name },
+  };
+}
+
+/* ── 무대 그리기 ── 바뀐 레이어만 교체한다. */
+const scene = $("scene");
+const slots = {};
+scene.querySelectorAll("[data-slot]").forEach(el => slots[el.dataset.slot] = el);
+/* 바탕이 되는 그림은 새 그림이 다 덮은 뒤에 옛 그림을 치운다(비쳐 보이지 않게). */
+const SOLID = new Set(["background", "headTop", "headSide", "shaft"]);
+const fadeMs = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180;
+
+async function setLayer(name, src) {
+  const slot = slots[name];
+  src = src || "";
+  if (slot.dataset.src === src) return;
+  const first = slot.dataset.src === undefined;
+  slot.dataset.src = src;
+
+  let img = null;
+  if (src) {
+    img = new Image();
+    img.alt = "";
+    img.src = src;
+    try { await img.decode(); } catch { console.error("이미지를 불러오지 못했습니다:", src); img = null; }
+    if (slot.dataset.src !== src) return; // 불러오는 사이 다른 것을 골랐으면 그만둔다
+  }
+  const old = [...slot.children];
+  if (img) slot.append(img);
+  const time = { duration: first ? 0 : fadeMs(), easing: "ease-out", fill: "both" };
+  const fades = img ? [img.animate({ opacity: [0, 1] }, time)] : [];
+  if (!SOLID.has(name)) old.forEach(el => fades.push(el.animate({ opacity: [getComputedStyle(el).opacity, 0] }, time)));
+  await Promise.all(fades.map(f => f.finished));
+  old.forEach(el => el.remove());
+}
+
+function drawStage() {
+  const layers = layersOf(state);
+  slots.shade.style.opacity = byId(R.heads, state.head).shade;
+  for (const name in slots) setLayer(name, layers[name]);
+  scene.setAttribute("aria-label", Object.values(specOf(state)).map(x => `${x.label} ${x.text}`).join(", "));
+}
+
+/* ── 선택 칸 ── */
+const lineTile = (folder, prefix, key, withName) => item => `
+  <span class="pic"><span class="no">${item.id}${withName ? `<b>${item.name}</b>` : ""}</span><span class="tip">추천</span>
+  <img data-line="assets/${folder}/${prefix}_${item.id}_" data-finish="${key}" alt=""></span>`;
+
+const SECTIONS = [
+  { key: "head", label: "헤드", items: R.heads,
+    tile: h => `<span class="pic"><span class="no">${h.id}</span><img data-src="assets/heads/head_${h.id}_top.webp" alt=""></span><span class="caption">${h.name}</span>` },
+  { key: "vertical", label: "세로선", items: R.vertical, finishKey: "verticalFinish", finishes: R.finishes.vertical,
+    tile: lineTile("lines_vertical", "vertical", "verticalFinish", false) },
+  { key: "horizontal", label: "가로선", items: R.horizontal, finishKey: "horizontalFinish", finishes: R.finishes.horizontal,
+    tile: lineTile("lines_horizontal", "horizontal", "horizontalFinish", true) },
+  { key: "shaftLine", label: "샤프트 선", items: R.shaftLines, finishKey: "shaftFinish", finishes: R.finishes.shaft,
+    tile: lineTile("lines_shaft", "shaft", "shaftFinish", true) },
+  { key: "logo", label: "로고", items: [{ id: "", name: "없음" }, ...R.logos], finishKey: "logoFinish", finishes: R.finishes.logo,
+    tile: l => `<span class="pic"><img data-current-head alt="">${l.id && `<img data-line="assets/logos/logo_${l.id}_top_" data-finish="logoFinish" alt="">`}</span>
+      <span class="caption">${l.id ? named(l) : l.name}</span>` },
+];
+
+const radio = (name, value) => `<input type="radio" name="${name}" value="${value}">`;
+const shortFinish = f => R.finishNames[f].replace("프린팅 ", "");
+const titleOf = item => item.id ? named(item) : item.name;
+const tileOf = (sec, item) => `
+  <label class="tile${item.short ? " short" : ""}" title="${titleOf(item)}">
+    <input type="radio" name="${sec.key}" value="${item.id}" aria-label="${titleOf(item)}">${sec.tile(item)}
+  </label>`;
+
+$("sections").innerHTML = SECTIONS.map(sec => `
+  <section class="section" id="sec-${sec.key}">
+    <h2><button type="button" class="row" aria-expanded="false" aria-controls="body-${sec.key}">
+      <span class="label">${sec.label}</span><span class="value"></span><span class="finish"></span>${icon("chevron")}
+    </button></h2>
+    ${sec.key === "head" ? `<button type="button" class="only-likes" id="onlyLikes" aria-pressed="false" hidden></button>` : ""}
+    <div class="body" id="body-${sec.key}" hidden>
+      ${sec.key === "logo" ? `<p class="reason">다른 세로선을 고르면 이전 로고 선택으로 돌아옵니다.</p>` : ""}
+      <fieldset>
+        <legend class="sr">${sec.label} 고르기</legend>
+        ${sec.finishes ? `<div class="finishes" role="radiogroup" aria-label="${sec.label} 마감">${sec.finishes.map(f => `
+          <label title="${R.finishNames[f]}">${radio(sec.finishKey, f)}<img src="${R.swatches[f]}" alt="">${shortFinish(f)}</label>`).join("")}</div>` : ""}
+        <div class="tiles ${sec.key}" role="radiogroup" aria-label="${sec.label}">${sec.items.map(item => sec.key !== "head" ? tileOf(sec, item) : `
+          <div class="head-cell" data-head="${item.id}">${tileOf(sec, item)}
+            <button type="button" class="like" data-like="${item.id}" title="후보로 표시" aria-label="${named(item)} 후보로 표시" aria-pressed="false">${icon("heart")}</button>
+          </div>`).join("")}</div>
+      </fieldset>
+    </div>
+  </section>`).join("");
+
+const makeSwitch = (id, key, options) => $(id).innerHTML =
+  options.map(o => `<label>${radio(key, o.id)}${o.dot ? `<span class="dot ${o.id}"></span>` : ""}${o.name}</label>`).join("");
+makeSwitch("backgroundSwitch", "background", R.backgrounds.map(b => ({ id: b.id, name: b.name.split(" ")[0] })));
+makeSwitch("brassSwitch", "brass", R.brass.map(b => ({ ...b, dot: true })));
+
+function drawPanel() {
+  const spec = specOf(state);
+  for (const sec of SECTIONS) {
+    const el = $("sec-" + sec.key);
+    const { text, finish, off } = spec[sec.key];
+    const value = el.querySelector(".value");
+    value.textContent = text;
+    value.classList.toggle("off", Boolean(off));
+    el.querySelector(".row .finish").textContent = finish || "";
+  }
+  const hidden = logoHidden(state);
+  $("sec-logo").querySelector("fieldset").disabled = hidden;
+  $("sec-logo").querySelector(".reason").hidden = !hidden;
+
+  // 헤드에 어울리는 선에 "추천"을 붙인다. 다른 선도 그대로 고를 수 있다.
+  const suggest = byId(R.heads, state.head).suggest;
+  for (const key of ["vertical", "shaftLine"]) {
+    document.querySelectorAll(`input[name="${key}"]`).forEach(i => i.parentElement.classList.toggle("suggested", i.value === suggest[key]));
+  }
+
+  document.querySelectorAll('input[type="radio"]').forEach(i => i.checked = i.value === (state[i.name] ?? ""));
+
+  // 펼친 칸의 그림만 불러온다. 선은 지금 고른 마감으로, 로고 칸의 헤드는 지금 고른 헤드로 보여준다.
+  document.querySelectorAll(".body:not([hidden]) img").forEach(i => {
+    const src = i.dataset.src || (i.dataset.line && i.dataset.line + state[i.dataset.finish] + ".webp") ||
+      ("currentHead" in i.dataset && `assets/heads/head_${state.head}_top.webp`);
+    if (src && i.getAttribute("src") !== src) i.src = src;
+  });
+}
+
+/* ── 헤드 후보(하트) ── */
+let onlyLikes = false;
+function drawLikes() {
+  const count = store.likes.length;
+  if (!count) onlyLikes = false;
+  document.querySelectorAll(".head-cell").forEach(cell => {
+    const liked = store.likes.includes(cell.dataset.head);
+    cell.querySelector(".like").setAttribute("aria-pressed", liked);
+    cell.hidden = onlyLikes && !liked;
+  });
+  const open = !$("body-head").hidden;
+  const button = $("onlyLikes");
+  button.hidden = !open;
+  button.disabled = !count;
+  button.setAttribute("aria-pressed", onlyLikes);
+  button.textContent = `후보만 보기 ${count}`;
+  $("sec-head").querySelector(".row .finish").textContent = !open && count ? `후보 ${count}` : "";
+}
+$("onlyLikes").addEventListener("click", () => { onlyLikes = !onlyLikes; drawLikes(); });
+
+function openSection(key) {
+  for (const sec of SECTIONS) {
+    const el = $("sec-" + sec.key);
+    const open = sec.key === key;
+    el.querySelector(".row").setAttribute("aria-expanded", open);
+    el.querySelector(".body").hidden = !open;
+  }
+  drawPanel();
+  drawLikes();
+  if (key) $("sec-" + key).scrollIntoView({ block: "nearest" });
+}
+
+$("sections").addEventListener("click", e => {
+  const like = e.target.closest(".like");
+  if (like) {
+    const id = like.dataset.like;
+    store.likes = store.likes.includes(id) ? store.likes.filter(x => x !== id) : [...store.likes, id];
+    writeStore();
+    drawLikes();
+    return;
+  }
+  const row = e.target.closest(".row");
+  if (!row) return;
+  const key = row.closest(".section").id.slice(4);
+  openSection(row.getAttribute("aria-expanded") === "true" ? null : key);
+});
+
+function drawAll() { drawPanel(); drawLikes(); drawStage(); markTray(); }
+
+document.addEventListener("change", e => {
+  if (!(e.target.name in state)) return;
+  state[e.target.name] = e.target.value || null;
+  drawAll();
+});
+
+function openCombo(combo) {
+  FIELDS.forEach(f => { if (f !== "logoFinish" || combo[f]) state[f] = combo[f]; });
+  drawAll();
+}
+
+/* ── 그림 한 벌 ── 아래 칸과 비교 화면에 쓰는 정지 그림 */
+function pictureParts(s) {
+  const l = layersOf(s);
+  const img = (name, cls = "", style = "") => l[name] ? `<span class="slot ${cls}"${style}><img src="${l[name]}" alt=""></span>` : "";
+  return {
+    background: img("background", "background"),
+    club: `<span class="club">${img("shadowTop", "shadow top")}${img("shadowSide", "shadow side")}` +
+      ["headTop", "brassTop", "vertical", "horizontal", "logoTop"].map(n => img(n, "top")).join("") +
+      ["headSide", "brassSide", "logoSide"].map(n => img(n, "side")).join("") + `</span>`,
+    shaft: `<span class="shaft">${img("shaft")}${img("shade", "", ` style="opacity:${byId(R.heads, s.head).shade}"`)}${img("shaftLine")}</span>`,
+  };
+}
+function thumb(combo) {
+  const p = pictureParts(combo);
+  return `<span class="thumb">${p.background}${p.club}</span>`;
+}
+
+/* ── 아래 칸: 추천 조합, 저장한 조합, 최종 시안 ── */
+const savedName = item => `저장 ${item.no} ${byId(R.heads, item.combo.head).name}`;
+const recommended = R.combos.map((c, i) => ({ id: "r" + i, name: c.name, combo: comboOf(c) }));
+const savedItems = () => [...store.saved].reverse().map(s => ({ id: "s" + s.no, name: savedName(s), combo: s.combo, removable: "저장한 조합에서 지우기" }));
+const finalItems = () => store.finals.map((f, i) => ({ id: "f" + i, name: f.name, combo: f.combo, removable: "최종 시안에서 빼기" }));
+const findItem = id => [...recommended, ...savedItems(), ...finalItems()].find(x => x.id === id);
+const findByKey = key => [...recommended, ...savedItems(), ...finalItems()].find(x => keyOf(x.combo) === key);
+
+const cell = item => `<div class="cell" data-key="${keyOf(item.combo)}">
+  <button type="button" class="open" data-open="${item.id}" aria-label="${item.name}">${thumb(item.combo)}</button>
+  <div class="name"><span>${item.name}</span>${item.removable ? `
+    <button type="button" class="remove" data-remove="${item.id}" title="${item.removable}" aria-label="${item.name} ${item.removable}">${icon("x")}</button>` : ""}</div></div>`;
+
+let tab = "recommended";
+function drawTray() {
+  document.querySelector('[data-tab="saved"]').textContent = `저장한 조합 ${store.saved.length}`;
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === tab));
+  $("comboList").innerHTML = tab === "recommended" ? recommended.map(cell).join("")
+    : savedItems().map(cell).join("") || `<p class="none">저장한 조합이 없습니다. 마음에 드는 조합에서 "이 조합 저장"을 누르면 여기에 모입니다.</p>`;
+  $("finalList").innerHTML = finalItems().map(cell).join("") + `<div class="empty">비어 있음</div>`.repeat(FINAL_MAX - store.finals.length);
+  markTray();
+}
+
+const isFinal = key => store.finals.some(f => keyOf(f.combo) === key);
+function dressDecide(button, key) {
+  const already = isFinal(key);
+  const full = store.finals.length >= FINAL_MAX;
+  button.textContent = already ? "최종에서 빼기" : full ? "3종이 다 찼습니다" : "최종으로 정하기";
+  button.disabled = !already && full;
+  button.title = button.disabled ? "최종 시안에서 하나를 빼면 정할 수 있습니다" : "";
+}
+/* 지금 보고 있는(비교 중이면 비교에 넣은) 조합에 먹색 테두리를 두른다. */
+function markTray() {
+  const now = comparing ? compareKeys : [keyOf(state)];
+  document.querySelectorAll(".cell").forEach(c => {
+    const on = now.includes(c.dataset.key);
+    c.classList.toggle("on", on);
+    c.querySelector(".open").setAttribute("aria-pressed", on);
+  });
+  $("trayHint").textContent = storeWorks ? "" : "이 브라우저에서는 창을 닫으면 저장한 내용이 사라집니다.";
+  $("decideCurrent").hidden = comparing;
+  dressDecide($("decideCurrent"), keyOf(state));
+}
+
+/* 저장. 이미 있으면 새로 만들지 않고 그 조합을 돌려준다. */
+function saveCombo(combo) {
+  const found = store.saved.find(s => keyOf(s.combo) === keyOf(combo));
+  if (found) return { item: found, isNew: false };
+  const item = { no: store.nextNo++, combo };
+  store.saved.push(item);
+  writeStore();
+  return { item, isNew: true };
+}
+let saveTimer;
+$("save").addEventListener("click", () => {
+  const { item, isNew } = saveCombo(comboOf(state));
+  tab = "saved";
+  drawTray();
+  $("comboList").querySelector(`[data-open="s${item.no}"]`).scrollIntoView({ block: "nearest", inline: "nearest" });
+  const text = isNew ? `저장 ${item.no}번으로 저장했습니다` : `이미 저장 ${item.no}번에 있습니다`;
+  $("save").innerHTML = icon("bookmark-check") + text;
+  say(text);
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => $("save").innerHTML = icon("bookmark") + "이 조합 저장", 1800);
+});
+
+/* 최종으로 정하기 / 빼기. 이름 없는 조합은 먼저 저장해서 번호를 붙인다. */
+function toggleFinal(combo) {
+  const key = keyOf(combo);
+  if (isFinal(key)) {
+    store.finals = store.finals.filter(f => keyOf(f.combo) !== key);
+    say("최종 시안에서 뺐습니다");
+  } else if (store.finals.length < FINAL_MAX) {
+    const known = findByKey(key);
+    const name = known ? known.name : savedName(saveCombo(combo).item);
+    store.finals.push({ name, combo });
+    say(`${name}, 최종 시안으로 정했습니다`);
+  }
+  writeStore();
+  drawTray();
+  if (comparing) drawCompare();
+}
+$("decideCurrent").addEventListener("click", () => toggleFinal(comboOf(state)));
+
+document.querySelector(".tray").addEventListener("click", e => {
+  const tabButton = e.target.closest("[data-tab]");
+  const open = e.target.closest("[data-open]");
+  const remove = e.target.closest("[data-remove]");
+  if (tabButton) { tab = tabButton.dataset.tab; drawTray(); }
+  if (open) {
+    const { combo } = findItem(open.dataset.open);
+    comparing ? toggleCompare(keyOf(combo)) : openCombo(combo);
+  }
+  if (remove) {
+    const item = findItem(remove.dataset.remove);
+    if (item.id[0] === "f") return toggleFinal(item.combo);
+    if (!confirm(`${item.name} 조합을 지울까요? 되돌릴 수 없습니다.`)) return;
+    store.saved = store.saved.filter(s => "s" + s.no !== item.id);
+    writeStore();
+    drawTray();
+    if (comparing) drawCompare();
+    document.querySelector('[data-tab="saved"]').focus();
+  }
+});
+
+/* ── 비교 화면 ── */
+let comparing = false;
+let compareKeys = [];
+const compareCombos = new Map(); // key → { name, combo }
+
+function addCompare(key, item) { compareKeys.push(key); compareCombos.set(key, item); }
+
+function openCompare() {
+  // 지금 조합을 맨 앞에 놓고, 남은 자리는 최근에 저장한 조합으로 채운다.
+  compareKeys = [];
+  const now = keyOf(state);
+  addCompare(now, findByKey(now) || { name: "지금 조합", combo: comboOf(state) });
+  for (const item of savedItems()) {
+    const key = keyOf(item.combo);
+    if (compareKeys.length < COMPARE_MAX && !compareKeys.includes(key)) addCompare(key, item);
+  }
+  comparing = true;
+  document.querySelector(".work").hidden = true;
+  $("compare").hidden = false;
+  drawCompare();
+  markTray();
+  $("compareClose").focus();
+}
+function closeCompare() {
+  comparing = false;
+  document.querySelector(".work").hidden = false;
+  $("compare").hidden = true;
+  markTray();
+  $("compareOpen").focus();
+}
+function toggleCompare(key) {
+  if (compareKeys.includes(key)) compareKeys = compareKeys.filter(k => k !== key);
+  else if (compareKeys.length < COMPARE_MAX) addCompare(key, findByKey(key));
+  else return say("3개까지 비교할 수 있습니다. 하나를 빼고 고르세요.");
+  drawCompare();
+  markTray();
+}
+function drawCompare() {
+  $("compareHint").textContent = compareKeys.length < COMPARE_MAX
+    ? "아래 칸에서 조합을 누르면 여기에 들어옵니다."
+    : "3개가 다 찼습니다. 다른 조합을 보려면 하나를 빼고 고르세요.";
+  $("columns").innerHTML = compareKeys.map(key => {
+    const { name, combo } = findByKey(key) || compareCombos.get(key);
+    const p = pictureParts({ ...combo, background: state.background });
+    return `<article class="column" data-key="${key}">
+      <div class="stage"><div class="scene">${p.background}${p.club}${p.shaft}</div></div>
+      <div class="info">
+        <h3 class="info-title">${name}<button type="button" class="remove" data-do="out" title="비교에서 빼기" aria-label="${name} 비교에서 빼기">${icon("x")}</button></h3>
+        <dl>${Object.values(specOf(combo)).map(x => `<div><dt>${x.label}</dt><dd>${x.text}</dd>${x.finish ? `<dd class="finish">${x.finish}</dd>` : ""}</div>`).join("")}</dl>
+        <div class="info-actions">
+          <button type="button" class="back" data-do="open">이 조합 열기</button>
+          <button type="button" class="decide" data-do="final"></button>
+        </div>
+      </div></article>`;
+  }).join("") + `<div class="column blank">아래 칸에서 조합을 고르세요</div>`.repeat(COMPARE_MAX - compareKeys.length);
+  $("columns").querySelectorAll(".decide").forEach(b => dressDecide(b, b.closest(".column").dataset.key));
+}
+$("compareOpen").addEventListener("click", openCompare);
+$("compareClose").addEventListener("click", closeCompare);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && comparing) closeCompare(); });
+$("columns").addEventListener("click", e => {
+  const button = e.target.closest("[data-do]");
+  if (!button) return;
+  const key = button.closest(".column").dataset.key;
+  const { combo } = findByKey(key) || compareCombos.get(key);
+  if (button.dataset.do === "out") { toggleCompare(key); $("compareClose").focus(); }
+  if (button.dataset.do === "open") { closeCompare(); openCombo(combo); }
+  if (button.dataset.do === "final") {
+    toggleFinal(combo);
+    $("columns").querySelector(`[data-key="${key}"] .decide`).focus();
+  }
+});
+
+loadStore();
+openSection("vertical");
+drawTray();
+drawStage();
+</script>
+</body>
+</html>
